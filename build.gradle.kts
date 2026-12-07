@@ -186,7 +186,7 @@ intellijPlatform {
                 }
                 else -> throw GradleException("Unknown verifierEnv '$verifierEnv', use MINIMAL, LATEST or EAP")
             }
-            // Default: the oldest supported IDE, some releases in between, the last Community release and a recent one
+            // Default: the oldest supported IDE, some releases in between, the last Community release and the two newest ones
             else -> ides {
                 create(IntelliJPlatformType.IntellijIdeaCommunity, "2023.1.7")
                 create(IntelliJPlatformType.IntellijIdeaCommunity, "2024.1.7")
@@ -198,6 +198,7 @@ intellijPlatform {
                     untilBuild = "252.*"
                 }
                 create(IntelliJPlatformType.IntellijIdeaUltimate, "2026.1.5")
+                create(IntelliJPlatformType.IntellijIdeaUltimate, "2026.3.1")
             }
         }
     }
