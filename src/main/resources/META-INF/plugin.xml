@@ -56,6 +56,7 @@
           Plugin error reports now go to CodeScan, and help links open the CodeScan knowledge base.
           Passwords and tokens are masked in the analysis settings log.
           Includes the 7.3.1 and 7.3.2 changes: severity names set in CodeScan project settings are shown in the issue list and rule details.
+          Works on IntelliJ IDEA 2026.3: the Settings > Rules page and the version control service no longer fail to load.
           Supports IntelliJ IDEA 2023.1 and later. Rider and CLion are no longer supported.</li>
         <li>7.3.2 - Added severity masking based on CodeScan settings</li>
         <li>7.3.1 - Added compatibility fixes for CodeScan Cloud 25.1.5</li>
@@ -175,9 +176,6 @@
         <!-- Cannot be moved to service annotation because state should stay exportable (currently not available with the new annotations) -->
         <applicationService serviceImplementation="org.sonarlint.intellij.config.global.SonarLintGlobalSettingsStore"/>
 
-        <!-- Cannot be moved to service annotation because state should stay exportable (currently not available with the new annotations) -->
-        <applicationService serviceImplementation="org.sonarlint.intellij.dogfood.DogfoodCredentialsStore"/>
-
         <!-- Cannot be moved to service annotation because of getService on 'serviceInterface' -->
         <applicationService serviceInterface="org.sonarlint.intellij.util.GlobalLogOutput"
                             serviceImplementation="org.sonarlint.intellij.util.GlobalLogOutputImpl"
@@ -229,7 +227,6 @@
                            displayType="BALLOON"/>
         <notificationGroup id="CodeScan: Mark Issue as Resolved"
                            displayType="BALLOON"/>
-        <pluginRepositoryAuthProvider implementation="org.sonarlint.intellij.dogfood.DogfoodPluginRepositoryAuthProvider"/>
     </extensions>
 
     <extensions defaultExtensionNs="com.code-scan.intellij">
