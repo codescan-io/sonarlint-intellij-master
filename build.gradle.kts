@@ -198,6 +198,13 @@ intellijPlatform {
                     untilBuild = "252.*"
                 }
                 create(IntelliJPlatformType.IntellijIdeaUltimate, "2026.1.5")
+                // Known false alarms on 2026.3.1: the local verifier reports about 9 "package not found"
+                // problems for com.intellij.openapi.vcs.*, com.intellij.dvcs.* and com.intellij.psi.xml.*.
+                // In 2026.3 version control and XML moved into separate built-in plugins, and the local
+                // verifier cannot resolve them (it cannot even resolve com.intellij.modules.xml for
+                // IntelliJ's own spellchecker module). The JetBrains Marketplace verifier does not report
+                // them, and the plugin loads and runs in a real 2026.3.1 IDE without errors.
+                // Adding <depends> on com.intellij.modules.vcs / .xml does not help, so do not add it.
                 create(IntelliJPlatformType.IntellijIdeaUltimate, "2026.3.1")
             }
         }
