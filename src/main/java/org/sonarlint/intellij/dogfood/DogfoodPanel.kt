@@ -24,7 +24,7 @@ import com.intellij.ui.components.JBLabel
 import java.awt.Dimension
 import javax.swing.JPanel
 import javax.swing.JTextField
-import org.jdesktop.swingx.HorizontalLayout
+import com.intellij.ui.components.panels.HorizontalLayout
 
 class DogfoodPanel : JPanel() {
 

@@ -53,7 +53,7 @@ import java.awt.Font
 import java.awt.event.ComponentEvent
 import javax.swing.JButton
 import javax.swing.SwingConstants
-import org.jdesktop.swingx.HorizontalLayout
+import com.intellij.ui.components.panels.HorizontalLayout
 import org.sonarlint.intellij.SonarLintIcons
 import org.sonarlint.intellij.common.util.SonarLintUtils.getService
 import org.sonarlint.intellij.fix.FixSuggestionSnippet
