@@ -15,7 +15,7 @@
  *
  * You should have received a copy of the GNU Lesser General Public
  * License along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 package org.sonarlint.intellij.config.global.rules;
 
@@ -29,9 +29,9 @@ import java.awt.Color;
 import java.awt.Component;
 import java.util.function.Supplier;
 import javax.swing.JTree;
-import org.jdesktop.swingx.renderer.DefaultTreeRenderer;
+import javax.swing.tree.TreeCellRenderer;
 
-public class RulesTreeTableRenderer extends DefaultTreeRenderer {
+public class RulesTreeTableRenderer implements TreeCellRenderer {
   private final Supplier<String> filterSupplier;
 
   public RulesTreeTableRenderer(Supplier<String> filterSupplier) {
@@ -50,11 +50,10 @@ public class RulesTreeTableRenderer extends DefaultTreeRenderer {
     String text = null;
     var style = SimpleTextAttributes.STYLE_PLAIN;
 
-    if (value instanceof RulesTreeNode.Language) {
+    if (value instanceof RulesTreeNode.LanguageNode) {
       style = SimpleTextAttributes.STYLE_BOLD;
       text = node.toString();
-    } else if (value instanceof RulesTreeNode.Rule) {
-      var rule = (RulesTreeNode.Rule) value;
+    } else if (value instanceof RulesTreeNode.Rule rule) {
       text = rule.getName();
     }
 
